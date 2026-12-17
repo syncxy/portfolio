@@ -1,0 +1,21 @@
+# RESUME LINKS
+# Paste your two Google Drive share links below (one time). The site and llms.txt
+# point at /resume and /resume/qa, so they never need to change.
+#
+# To update a resume later WITHOUT touching this file:
+# in Google Drive, right-click the PDF > Manage versions > Upload new version.
+# The link stays the same and always serves the newest file.
+/resume      https://drive.google.com/file/d/YOUR_SDE_RESUME_FILE_ID/view   302
+/resume/qa   https://drive.google.com/file/d/YOUR_QA_RESUME_FILE_ID/view    302
+
+# Handy spelling variants
+/llm.txt     /llms.txt      301
+
+# Old multi-page URLs now land on the matching section of the single page.
+/about       /#background   301
+/projects    /#work         301
+/expertise   /#background   301
+/services    /#services     301
+/contact     /#contact      301
+/sde         /              301
+/qa          /              301
