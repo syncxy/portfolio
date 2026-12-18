@@ -62,6 +62,15 @@ export const SkillRow = memo(function SkillRow({ item }) {
   )
 })
 
+export const FactRow = memo(function FactRow({ item }) {
+  return (
+    <li className="ledger-row ledger-row--skill">
+      <p className="cell-label cell-group">{item.kind}</p>
+      <p className="cell-body cell-wide">{item.text}</p>
+    </li>
+  )
+})
+
 export const FaqRow = memo(function FaqRow({ item }) {
   return (
     <li className="faq-row">

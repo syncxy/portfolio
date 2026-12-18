@@ -1,16 +1,20 @@
 // Everything visitors read lives in this file. Edit here, nothing else needs to change.
+// Facts below come from the resume. If the resume changes, change them here.
 //
 // Values that contain YOUR_ are placeholders. `npm run build` prints a warning
 // until they are replaced, and links that still contain YOUR_ are hidden on the page.
 
 export const site = {
   name: "Manav Kumar",
-  role: "Freelance full-stack developer",
+  role: "Freelance full-stack and AI integration developer",
   url: "https://manavkumar.dev",
-  location: "Jaipur, Rajasthan, India",
+  location: "Bangalore, India",
+  address: { locality: "Bangalore", region: "Karnataka", country: "IN" },
+  // Countries he has delivered for, used in structured data.
+  clients: ["United States", "United Kingdom", "Canada"],
   // One plain-English description, reused for search engines, AI assistants and llms-full.txt.
   summary:
-    "Freelance full-stack developer in India, independent since March 2025. Builds web applications, dashboards, back-end systems and AI features with React, Next.js and Node.js, and tests them before they ship. Previously built internal systems used across 74+ offices at Freecharge (Axis Bank). Creator of Cascade, an open-source download manager for macOS.",
+    "Freelance full-stack and AI integration developer in Bangalore, India, independent since March 2025 and working remotely with clients in the US, UK and Canada. Builds cloud-native web applications with React, Node.js and AWS, and integrates LLM APIs (OpenAI, Claude, Gemini) into real products: RAG chatbots, conversational UIs and prompt-engineered workflows. Previously built operational systems at Freecharge used across 74+ branches, and created Cascade, an open-source download manager for macOS. AWS Certified Cloud Practitioner.",
   email: "reachformanav@gmail.com",
   // The number is split so it never appears as one string in the page, the source or the
   // JavaScript. Visitors click "Show number to call", then tap it to dial.
@@ -44,32 +48,32 @@ export const nav = [
 export const hero = {
   lines: [
     ["Full-stack", "developer."],
-    ["I test what", "I build."],
+    ["I build", "AI features."],
   ],
-  lede: "I'm Manav Kumar, an independent full-stack developer. I build web apps, dashboards and back-end systems with React, Next.js and Node.js, and test them before they reach you. Before going independent, I built internal tools used across 74+ Freecharge offices.",
+  lede: "I'm Manav Kumar, an independent full-stack developer. I build cloud-native web apps with React, Node.js and AWS, and add AI to them: LLM integrations with OpenAI, Claude and Gemini, RAG chatbots and prompt-engineered workflows. I work remotely with clients in the US, UK and Canada, and earlier built operational systems used across 74+ Freecharge branches.",
 }
 
 // The report in the hero. `open: true` renders a status of "open" instead of "pass".
 export const checks = [
   {
     what: "Builds complete products",
-    detail: "React, Next.js, Node.js, SQL and MongoDB",
+    detail: "React, Next.js, Node.js, MongoDB, MySQL and AWS",
   },
   {
-    what: "Ships real systems",
-    detail: "An operations panel used across 74+ offices, plus open-source Cascade",
+    what: "Puts AI into real products",
+    detail: "OpenAI, Claude and Gemini APIs, RAG chatbots, prompt engineering",
   },
   {
-    what: "Makes slow things fast",
-    detail: "40% system performance gain, 30% faster page loads",
+    what: "Runs in production",
+    detail: "Operations panel used across 74+ branches, HRMS across 70+ offices",
   },
   {
-    what: "Tests what it builds",
-    detail: "Selenium, REST Assured, Postman and Jenkins",
+    what: "Makes things faster",
+    detail: "25% lower API latency, 40% faster deployments",
   },
   {
     what: "Open for new projects",
-    detail: "Web apps, dashboards, APIs and tools",
+    detail: "Web apps, AI features, dashboards and APIs",
     open: true,
   },
 ]
@@ -79,8 +83,22 @@ export const checks = [
 // grow to dozens of projects without making the page long.
 // Optional per project: href (live site) and repo (code). A link shows when it is set.
 export const work = {
-  initial: 4,
+  initial: 5,
   items: [
+    {
+      name: "AI Customer Support Assistant",
+      context: "Freelance client project",
+      summary:
+        "A RAG-based support chatbot with streaming responses and conversation memory. It retrieves answers from the client's own knowledge base instead of giving generic model output.",
+      tags: ["React.js", "OpenAI and Claude APIs", "LangChain", "RAG"],
+    },
+    {
+      name: "HQ",
+      context: "Independent project, private",
+      summary:
+        "A central license and remote-control server. Every client app, website or extension calls it on startup to learn whether to run, show maintenance, block access or display a custom message, so any app's state changes instantly with zero redeployment. The control API, an admin dashboard for app states and a Studio workspace for tracking projects live in one backend service.",
+      tags: ["Node.js", "Express.js", "MongoDB"],
+    },
     {
       name: "Cascade",
       context: "Open source, macOS",
@@ -90,25 +108,18 @@ export const work = {
       repo: "https://github.com/syncxy/YOUR_CASCADE_REPO",
     },
     {
-      name: "HQ",
-      context: "Independent project, private",
-      summary:
-        "A central license and remote-control server. Every client app, website or extension calls it on startup to learn whether to run, show maintenance, block access or display a custom message, so I can change any app's state instantly with zero redeployment. The control API, an admin dashboard for app states and a Studio workspace for tracking projects live in one backend service.",
-      tags: ["Node.js", "Express.js", "MongoDB"],
-    },
-    {
       name: "Operations Panel",
       context: "Freecharge, production",
       summary:
-        "Admin dashboard for customer support teams across 74+ offices in India, with one view of customer data, leads and payments.",
-      tags: ["Next.js", "React", "Node.js", "AWS", "SQL"],
+        "Admin dashboard used across 74+ branches. I optimised its Gold Loan and UPI workflows, cutting API latency by 25%, and led its migration from a legacy system to a modern, scalable platform with zero disruption to daily operations.",
+      tags: ["Next.js", "React", "Node.js", "AWS", "Microservices"],
     },
     {
       name: "HR Management System",
       context: "Freecharge, production",
       summary:
-        "Internal tool that runs employee onboarding, performance reviews and leave management.",
-      tags: ["Next.js", "React", "Redux", "Express", "MongoDB", "SQL"],
+        "An HRMS designed and built on AWS infrastructure. It now underpins HR operations across 70+ offices nationwide, covering onboarding, performance reviews and leave management.",
+      tags: ["Next.js", "React", "Redux", "Express", "MongoDB", "AWS"],
     },
     {
       name: "HostelBay",
@@ -138,50 +149,40 @@ export const work = {
         "Live conditions and forecasts for any location from a third-party weather API.",
       tags: ["React", "CSS3", "API integration"],
     },
-    {
-      name: "Mandy",
-      context: "Chat assistant",
-      summary:
-        "A chat assistant I built into my previous portfolio. It answered questions about my projects, experience, skills and how to reach me. Rule-based, with no external AI service.",
-      tags: ["React", "Framer Motion", "Conversational UI"],
-    },
   ],
 }
 
 export const experience = [
   {
-    period: "March 2025 to present",
-    role: "Independent full-stack developer",
-    org: "Freelance",
+    period: "Mar 2025 to present",
+    role: "Freelance full-stack developer (contract)",
+    org: "Independent, remote. Clients in the US, UK and Canada",
     points: [
-      "Build web apps, dashboards and back-end systems for clients, from first brief to deployment.",
-      "Independent projects include HQ, a license and remote-control server, and Cascade, an open-source download manager for macOS.",
+      "Deliver full-stack, cloud-native web applications for international clients, with AI-enhanced features as a core differentiator.",
+      "Integrate LLM APIs (OpenAI, Claude, Gemini) into client applications, building conversational UIs, AI chatbots and context-aware features with prompt engineering and RAG techniques.",
+      "Architect and deploy React.js and Node.js applications on AWS (EC2, S3, Lambda), with secure, scalable backend communication through RESTful APIs and third-party services.",
+      "Design AI-powered workflows that reduced repetitive manual tasks for clients, improving operational efficiency across projects.",
     ],
   },
   {
-    period: "2024 to March 2025",
-    role: "Full-stack software developer",
-    org: "Freecharge Payment Technologies (Axis Bank)",
+    period: "Sep 2024 to Mar 2025",
+    role: "Software developer",
+    org: "Freecharge Payments Technologies, Gurugram",
     points: [
-      "Built and maintained the HR management system and internal operations panels with React.js, Next.js, Express.js, MongoDB and SQL.",
-      "Improved system performance by 40% through database indexing, API optimization and better state management.",
+      "Optimised Gold Loan and UPI workflows in the Ops Panel (74+ branches), reducing API latency by 25% and improving data integrity and reliability at scale.",
+      "Designed and built an HRMS on AWS infrastructure, now underpinning HR operations across 70+ offices nationwide.",
+      "Led the migration of the core Operations Panel from a legacy system to a modern, scalable platform with zero disruption to daily operations.",
+      "Overhauled the legacy codebase for maintainability and implemented secure backend integrations across a microservices architecture.",
     ],
   },
   {
-    period: "2024",
-    role: "Software engineer",
-    org: "Compitcom",
+    period: "Mar 2024 to Aug 2024",
+    role: "Software developer",
+    org: "Compitcom, Jaipur",
     points: [
-      "Built responsive React.js applications and REST APIs with cross-functional teams, delivered on scope and on time.",
-      "Cut page load time by 30% through performance tuning and asset restructuring.",
-    ],
-  },
-  {
-    period: "2020 to 2024",
-    role: "Freelance full-stack developer",
-    org: "Independent, alongside my degree",
-    points: [
-      "Delivered client dashboards, websites and APIs with React.js, Node.js and AWS, owning each project from requirements to deployment.",
+      "Built and shipped multiple MERN stack client applications, improving deployment speed by 40% through CI/CD pipelines and AWS services.",
+      "Deployed and maintained backend infrastructure on AWS using serverless architecture, ensuring efficient scaling and performance.",
+      "Owned end-to-end frontend and backend development across projects, with a focus on clean code, scalability and delivery speed.",
     ],
   },
 ]
@@ -189,73 +190,61 @@ export const experience = [
 export const education = [
   {
     period: "2020 to 2024",
-    role: "B.Tech, Computer Science (AI and Data Science)",
-    org: "Poornima Institute of Engineering & Technology",
-    points: [
-      "Specialized in software engineering, algorithms, AI fundamentals and full-stack development.",
-      "Graduated with honors.",
-    ],
+    role: "B.Tech, Artificial Intelligence and Data Science",
+    // org: "Poornima Institute of Engineering & Technology",
+    points: ["GPA: 8.1 / 10."],
   },
+]
+
+export const achievements = [
+  { kind: "Certification", text: "AWS Certified Cloud Practitioner" },
+  { kind: "Certification", text: "Microsoft Certified: Azure Data Fundamentals" },
+  { kind: "Research", text: "Published research on sustainable plastic usage, Environmental Science Journal" },
+  { kind: "Publication", text: "Project ProNotes, published in the International Journal" },
+  { kind: "Open source", text: "Active open-source contributor on GitHub" },
 ]
 
 export const skills = [
   {
-    group: "Front end",
+    group: "AI and APIs",
     items: [
-      "React.js",
-      "Next.js",
-      "Redux",
-      "TypeScript",
-      "JavaScript (ES6+)",
-      "HTML5",
-      "CSS and SCSS",
-      "Tailwind CSS",
+      "OpenAI API",
+      "Claude API",
+      "Gemini API",
+      "LangChain",
+      "Prompt engineering",
+      "RAG",
+      "AI chatbots",
+      "REST API integration",
     ],
   },
   {
-    group: "Back end and data",
-    items: [
-      "Node.js",
-      "Express.js",
-      "REST APIs",
-      "GraphQL",
-      "JWT authentication",
-      "MongoDB",
-      "SQL and MySQL",
-    ],
+    group: "Languages",
+    items: ["JavaScript", "TypeScript", "Python", "Java", "C and C++", "HTML", "CSS"],
   },
   {
-    group: "AI and data",
-    items: [
-      "AI and Data Science (B.Tech specialization)",
-      "AI fundamentals",
-      "Conversational assistants",
-    ],
+    group: "Frameworks",
+    items: ["React.js", "Next.js", "Node.js", "Express.js", "Redux", "Bootstrap", "SCSS"],
   },
   {
-    group: "Tooling and cloud",
+    group: "Cloud and DevOps",
     items: [
-      "Git and GitHub",
-      "AWS",
+      "AWS (EC2, S3, Lambda)",
       "Docker",
       "CI/CD",
-      "Vite",
-      "Webpack",
-      "Python, C and C++, PHP",
+      "GitHub Actions",
+      "Jenkins",
+      "Linux",
+      "Serverless",
     ],
   },
   {
-    group: "Testing",
-    items: [
-      "Jest",
-      "Java",
-      "Selenium",
-      "TestNG",
-      "JUnit",
-      "REST Assured",
-      "Postman",
-      "Jenkins",
-    ],
+    group: "Databases",
+    items: ["MongoDB", "MySQL"],
+  },
+  {
+    group: "Testing and tools",
+    items: ["Postman", "Selenium", "JUnit", "Cucumber (BDD)", "Agile", "WebRTC", "Microservices"],
   },
 ]
 
@@ -263,28 +252,28 @@ export const freelance = {
   lede: "From a single fix to a full product. Tell me what you need and I'll tell you honestly whether I'm the right person for it.",
   offers: [
     {
+      title: "AI integration",
+      text: "OpenAI, Claude and Gemini APIs inside your product: RAG chatbots that answer from your own knowledge base, conversational UIs, and prompt-engineered workflows that cut repetitive manual work.",
+    },
+    {
       title: "Websites and web apps",
-      text: "Responsive React or Next.js front ends with a Node.js back end, built end to end.",
+      text: "Cloud-native React or Next.js front ends with a Node.js back end, built end to end and deployed on AWS.",
     },
     {
       title: "Dashboards and internal tools",
-      text: "Admin panels, reporting and workflow tools, the kind of system I built for 74+ offices at Freecharge.",
+      text: "Admin panels, reporting and workflow tools, the kind of system I built for 74+ branches at Freecharge.",
     },
     {
       title: "APIs and back-end systems",
-      text: "REST APIs, authentication, MongoDB or SQL schemas, and control servers like HQ.",
+      text: "REST APIs, microservices, serverless on AWS Lambda, MongoDB or MySQL, and control servers like HQ.",
     },
     {
-      title: "AI features and assistants",
-      text: "Chat assistants and AI-powered features inside your product, backed by my B.Tech specialization in AI and Data Science.",
+      title: "Cloud and deployment",
+      text: "AWS (EC2, S3, Lambda), Docker and CI/CD with GitHub Actions or Jenkins, so releases are fast and repeatable.",
     },
     {
-      title: "Performance fixes",
-      text: "Find the slow query, the heavy bundle or the needless re-render, fix it, and measure the difference.",
-    },
-    {
-      title: "Testing included",
-      text: "Every build ships with tests. I can also add Selenium, REST Assured or Postman suites to a product you already run.",
+      title: "Performance and testing",
+      text: "Slow API or shaky release? I find the cause, fix it and measure the result. Every build ships with tests, using Postman, Selenium, JUnit and Cucumber.",
     },
   ],
   steps: [
@@ -320,7 +309,7 @@ export const footer = {
     { label: "Contact", href: "#contact" },
   ],
   wordmark: "manav",
-  tagline: "Freelance full-stack developer for web apps, dashboards & APIs.",
+  tagline: "Full-stack and AI integration for web apps, dashboards & APIs.",
 }
 
 // Shown on the page, and published as FAQPage data for search engines and AI assistants.
@@ -329,7 +318,11 @@ export const faq = {
   items: [
     {
       q: "What do you build as a freelancer?",
-      a: "Websites and web apps, dashboards and internal tools, APIs and back-end systems, AI features and chat assistants, and performance fixes for products that are slow. Every build ships with tests.",
+      a: "Cloud-native web apps, AI features and chat assistants, dashboards and internal tools, APIs and back-end systems, and the AWS deployment around them. Every build ships with tests.",
+    },
+    {
+      q: "Can you build AI features or chat assistants?",
+      a: "Yes, it is my specialty. I integrate OpenAI, Claude and Gemini APIs into real products: RAG chatbots that answer from your own knowledge base, conversational UIs with streaming responses and conversation memory, and prompt-engineered workflows that cut repetitive manual work. My degree is a B.Tech in Artificial Intelligence and Data Science.",
     },
     {
       q: "How does a project work, from first message to launch?",
@@ -340,28 +333,32 @@ export const faq = {
       a: "Every project is different, so I quote in writing after a short brief, before any code is written. You know the scope, timeline and price up front.",
     },
     {
+      q: "Do you work with clients outside India?",
+      a: "Yes. I work remotely with clients in the US, UK and Canada, and I'm based in Bangalore (IST, UTC+5:30).",
+    },
+    {
+      q: "Can you make a slow API or a slow release process faster?",
+      a: "Yes. At Freecharge I cut API latency by 25% on the Ops Panel's Gold Loan and UPI workflows while improving data integrity, and at Compitcom I improved deployment speed by 40% with CI/CD pipelines and AWS services. I find the cause first, fix it, then measure the difference.",
+    },
+    {
       q: "Do you test your work?",
-      a: "Yes. Every build ships with tests. I can also add Selenium, REST Assured or Postman suites to a product you already run, so regressions show up before your users see them.",
-    },
-    {
-      q: "Can you make a slow website or app faster?",
-      a: "Yes. I improved system performance by 40% at Freecharge through database indexing, API optimization and better state management, and cut page load time by 30% at Compitcom. I find the cause first, fix it, then measure the difference.",
-    },
-    {
-      q: "Can you build AI features or chat assistants?",
-      a: "Yes. My B.Tech specialization is AI and Data Science, and I have built conversational assistants, including one for my own portfolio. Tell me the use case and I'll tell you honestly whether it's a good fit.",
+      a: "Yes. Every build ships with tests, using Postman, Selenium, JUnit and Cucumber (BDD). I can also add automated suites to a product you already run, so regressions show up before your users see them.",
     },
     {
       q: "What technologies do you use?",
-      a: "React, Next.js, Redux, TypeScript, Node.js, Express, MongoDB and SQL for building. AWS, Docker and CI/CD for shipping. Selenium, REST Assured, Postman, Jest and Jenkins for testing.",
+      a: "React.js, Next.js, Node.js, Express and Redux; MongoDB and MySQL; JavaScript, TypeScript and Python; AWS (EC2, S3, Lambda), Docker, CI/CD and GitHub Actions; LangChain and the OpenAI, Claude and Gemini APIs; Postman, Selenium, JUnit and Cucumber for testing.",
     },
     {
       q: "Who have you built for?",
-      a: "Internal tools used across 74+ Freecharge (Axis Bank) offices in India, client dashboards, websites and APIs since 2020, and my own products: Cascade, an open-source download manager for macOS, and HQ, a license and remote-control server.",
+      a: "Clients in the US, UK and Canada as an independent developer, operational systems used across 74+ branches and 70+ offices at Freecharge, and my own products: HQ, a license and remote-control server, and Cascade, an open-source download manager for macOS.",
     },
     {
-      q: "Where are you based, and are you available?",
-      a: "I'm in Jaipur, India (IST, UTC+5:30) and work remotely with clients over email and calls. I'm taking on new freelance projects: send a short brief and you'll get a reply from me directly.",
+      q: "Are you certified?",
+      a: "Yes: AWS Certified Cloud Practitioner and Microsoft Certified: Azure Data Fundamentals. I also have published research and an open-source track record on GitHub.",
+    },
+    {
+      q: "Are you available for new projects?",
+      a: "Yes, I'm taking on new freelance projects. Send a short brief and you'll get a reply from me directly.",
     },
   ],
 }

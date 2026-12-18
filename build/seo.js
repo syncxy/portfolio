@@ -5,7 +5,7 @@
 //   - llms-full.txt, the long plain-text profile for AI assistants
 //   - sitemap.xml with today's date
 // The phone number is deliberately never included.
-import { education, experience, faq, freelance, hero, site, skills, work } from "../src/content.js"
+import { achievements, education, experience, faq, freelance, hero, site, skills, work } from "../src/content.js"
 
 const esc = (text) =>
   String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
@@ -14,6 +14,13 @@ const abs = (path) => `${site.url}${path}`
 const headline = hero.lines.flat().join(" ")
 
 // ---------- JSON-LD ----------
+
+const postalAddress = {
+  "@type": "PostalAddress",
+  addressLocality: site.address.locality,
+  addressRegion: site.address.region,
+  addressCountry: site.address.country,
+}
 
 function graph() {
   const personId = `${site.url}/#person`
@@ -40,22 +47,26 @@ function graph() {
       description: site.summary,
       url: `${site.url}/`,
       email: `mailto:${site.email}`,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Jaipur",
-        addressRegion: "Rajasthan",
-        addressCountry: "IN",
-      },
+      address: postalAddress,
       alumniOf: { "@type": "CollegeOrUniversity", name: education[0].org },
       sameAs: [site.github, site.linkedin],
       knowsAbout: [
         ...skillTerms,
-        "Web performance optimization",
+        "Large language models",
+        "Retrieval-augmented generation",
         "Artificial intelligence",
         "Data science",
         "Conversational interfaces",
+        "Web performance optimization",
         "Software testing",
       ],
+      hasCredential: achievements
+        .filter((a) => a.kind === "Certification")
+        .map((a) => ({
+          "@type": "EducationalOccupationalCredential",
+          credentialCategory: "certification",
+          name: a.text,
+        })),
     },
     {
       "@type": "ProfessionalService",
@@ -64,13 +75,9 @@ function graph() {
       url: `${site.url}/`,
       description: site.summary,
       founder: { "@id": personId },
+      areaServed: [...site.clients, "India"].map((name) => ({ "@type": "Country", name })),
       email: `mailto:${site.email}`,
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Jaipur",
-        addressRegion: "Rajasthan",
-        addressCountry: "IN",
-      },
+      address: postalAddress,
       sameAs: [site.github, site.linkedin],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -154,6 +161,8 @@ ${list(freelance.offers.map((o) => `<strong>${esc(o.title)}.</strong> ${esc(o.te
 ${roles(experience)}
 <h3>Education</h3>
 ${roles(education)}
+<h3>Certifications and achievements</h3>
+${list(achievements.map((a) => `<strong>${esc(a.kind)}:</strong> ${esc(a.text)}`))}
 <h3>Skills</h3>
 ${list(skills.map((g) => `<strong>${esc(g.group)}:</strong> ${esc(g.items.join(", "))}`))}
 
@@ -187,7 +196,7 @@ function llmsFull() {
   line()
   line(`- Name: ${site.name} (GitHub: syncxy)`)
   line(`- Role: ${site.role}`)
-  line(`- Location: ${site.location} (IST, UTC+5:30)`)
+  line(`- Location: ${site.location} (IST, UTC+5:30). Works remotely with clients in ${site.clients.join(", ")}.`)
   line("- Availability: taking on new freelance projects")
   line(`- Website: ${site.url}`)
   line(`- Email: ${site.email}`)
@@ -235,6 +244,10 @@ function llmsFull() {
     for (const point of row.points) line(`- ${point}`)
     line()
   }
+  line("## Certifications and achievements")
+  line()
+  for (const item of achievements) line(`- ${item.kind}: ${item.text}`)
+  line()
   line("## Skills")
   line()
   for (const group of skills) line(`- ${group.group}: ${group.items.join(", ")}`)

@@ -10,7 +10,7 @@ export default function Work() {
         <div className="section-head">
           <h2 id="work-title">Work</h2>
           <p>
-            Open-source tools, private systems and products used across 74+ offices. Real things, built and shipped.
+            AI assistants, private systems, open-source tools and platforms used across 74+ branches. Real things, built and shipped.
           </p>
         </div>
 
