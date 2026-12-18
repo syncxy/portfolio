@@ -4,6 +4,7 @@ import Hero from "./components/Hero"
 import Work from "./components/Work"
 import Services from "./components/Services"
 import Background from "./components/Background"
+import Faq from "./components/Faq"
 import Contact from "./components/Contact"
 import Footer from "./components/Footer"
 
@@ -20,6 +21,7 @@ export default function App() {
           <Work />
           <Services />
           <Background />
+          <Faq />
           <Contact />
         </main>
         <Footer />

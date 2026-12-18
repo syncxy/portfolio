@@ -61,3 +61,14 @@ export const SkillRow = memo(function SkillRow({ item }) {
     </li>
   )
 })
+
+export const FaqRow = memo(function FaqRow({ item }) {
+  return (
+    <li className="faq-row">
+      <details>
+        <summary>{item.q}</summary>
+        <p>{item.a}</p>
+      </details>
+    </li>
+  )
+})

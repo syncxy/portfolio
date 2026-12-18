@@ -6,12 +6,16 @@
 export const site = {
   name: "Manav Kumar",
   role: "Freelance full-stack developer",
+  url: "https://manavkumar.dev",
   location: "Jaipur, Rajasthan, India",
+  // One plain-English description, reused for search engines, AI assistants and llms-full.txt.
+  summary:
+    "Freelance full-stack developer in India, independent since March 2025. Builds web applications, dashboards, back-end systems and AI features with React, Next.js and Node.js, and tests them before they ship. Previously built internal systems used across 74+ offices at Freecharge (Axis Bank). Creator of Cascade, an open-source download manager for macOS.",
   email: "reachformanav@gmail.com",
-  phone: "+91 9983323355",
-  // Opens a WhatsApp chat with the number above. Set to "" to hide it.
-  whatsapp: "https://wa.me/919983323355?text=Hi%20Manav%2C%20I%27d%20like%20to%20discuss%20a%20project.",
-  github: "https://github.com/manavkumar1",
+  // The number is split so it never appears as one string in the page, the source or the
+  // JavaScript. Visitors click "Show number to call", then tap it to dial.
+  phone: { country: "+91", parts: ["99833", "23355"] },
+  github: "https://github.com/syncxy",
   linkedin: "https://www.linkedin.com/in/imanavk",
   // Stable links that redirect to your Google Drive resumes. The Drive links
   // live in public/_redirects, so updating a resume never needs a code change.
@@ -32,6 +36,7 @@ export const nav = [
   { id: "work", label: "Work" },
   { id: "services", label: "Services" },
   { id: "background", label: "Background" },
+  { id: "faq", label: "FAQ" },
 ]
 
 // Each line is split into parts. On wide screens a line is one edge-to-edge row;
@@ -82,7 +87,7 @@ export const work = {
       summary:
         "A free download manager for macOS in the spirit of Internet Download Manager. It splits each download across up to 16 parallel connections for faster transfers.",
       tags: ["Open source", "macOS", "Parallel downloads"],
-      repo: "https://github.com/manavkumar1/YOUR_CASCADE_REPO",
+      repo: "https://github.com/syncxy/YOUR_CASCADE_REPO",
     },
     {
       name: "HQ",
@@ -133,6 +138,13 @@ export const work = {
         "Live conditions and forecasts for any location from a third-party weather API.",
       tags: ["React", "CSS3", "API integration"],
     },
+    {
+      name: "Mandy",
+      context: "Chat assistant",
+      summary:
+        "A chat assistant I built into my previous portfolio. It answered questions about my projects, experience, skills and how to reach me. Rule-based, with no external AI service.",
+      tags: ["React", "Framer Motion", "Conversational UI"],
+    },
   ],
 }
 
@@ -179,7 +191,10 @@ export const education = [
     period: "2020 to 2024",
     role: "B.Tech, Computer Science (AI and Data Science)",
     org: "Poornima Institute of Engineering & Technology",
-    points: ["Graduated with honors."],
+    points: [
+      "Specialized in software engineering, algorithms, AI fundamentals and full-stack development.",
+      "Graduated with honors.",
+    ],
   },
 ]
 
@@ -207,6 +222,14 @@ export const skills = [
       "JWT authentication",
       "MongoDB",
       "SQL and MySQL",
+    ],
+  },
+  {
+    group: "AI and data",
+    items: [
+      "AI and Data Science (B.Tech specialization)",
+      "AI fundamentals",
+      "Conversational assistants",
     ],
   },
   {
@@ -252,6 +275,10 @@ export const freelance = {
       text: "REST APIs, authentication, MongoDB or SQL schemas, and control servers like HQ.",
     },
     {
+      title: "AI features and assistants",
+      text: "Chat assistants and AI-powered features inside your product, backed by my B.Tech specialization in AI and Data Science.",
+    },
+    {
       title: "Performance fixes",
       text: "Find the slow query, the heavy bundle or the needless re-render, fix it, and measure the difference.",
     },
@@ -294,4 +321,47 @@ export const footer = {
   ],
   wordmark: "manav",
   tagline: "Freelance full-stack developer for web apps, dashboards & APIs.",
+}
+
+// Shown on the page, and published as FAQPage data for search engines and AI assistants.
+export const faq = {
+  initial: 6,
+  items: [
+    {
+      q: "What do you build as a freelancer?",
+      a: "Websites and web apps, dashboards and internal tools, APIs and back-end systems, AI features and chat assistants, and performance fixes for products that are slow. Every build ships with tests.",
+    },
+    {
+      q: "How does a project work, from first message to launch?",
+      a: "You send a short brief and I ask questions until the scope is clear. You get a written scope, timeline and price before any code is written. I build in working versions you can click through, then test, deploy and walk you through it so you can run it without me.",
+    },
+    {
+      q: "How much does a project cost?",
+      a: "Every project is different, so I quote in writing after a short brief, before any code is written. You know the scope, timeline and price up front.",
+    },
+    {
+      q: "Do you test your work?",
+      a: "Yes. Every build ships with tests. I can also add Selenium, REST Assured or Postman suites to a product you already run, so regressions show up before your users see them.",
+    },
+    {
+      q: "Can you make a slow website or app faster?",
+      a: "Yes. I improved system performance by 40% at Freecharge through database indexing, API optimization and better state management, and cut page load time by 30% at Compitcom. I find the cause first, fix it, then measure the difference.",
+    },
+    {
+      q: "Can you build AI features or chat assistants?",
+      a: "Yes. My B.Tech specialization is AI and Data Science, and I have built conversational assistants, including one for my own portfolio. Tell me the use case and I'll tell you honestly whether it's a good fit.",
+    },
+    {
+      q: "What technologies do you use?",
+      a: "React, Next.js, Redux, TypeScript, Node.js, Express, MongoDB and SQL for building. AWS, Docker and CI/CD for shipping. Selenium, REST Assured, Postman, Jest and Jenkins for testing.",
+    },
+    {
+      q: "Who have you built for?",
+      a: "Internal tools used across 74+ Freecharge (Axis Bank) offices in India, client dashboards, websites and APIs since 2020, and my own products: Cascade, an open-source download manager for macOS, and HQ, a license and remote-control server.",
+    },
+    {
+      q: "Where are you based, and are you available?",
+      a: "I'm in Jaipur, India (IST, UTC+5:30) and work remotely with clients over email and calls. I'm taking on new freelance projects: send a short brief and you'll get a reply from me directly.",
+    },
+  ],
 }

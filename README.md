@@ -1,12 +1,13 @@
 # Manav Kumar, portfolio
 
-One-page freelance portfolio built to turn visitors into project inquiries.
+One-page freelance portfolio at https://manavkumar.dev, built to turn visitors into project inquiries
+and to be easy for search engines and AI assistants to understand and recommend.
 React + Vite + Motion, plain CSS, no photos.
 
 ```bash
 npm install
 npm run dev       # http://localhost:5173
-npm run build     # production build in dist/ (warns about placeholders)
+npm run build     # production build in dist/ (warns about anything still unset)
 npm run lint
 ```
 
@@ -17,8 +18,7 @@ npm run lint
 | Placeholder | Where | What to put |
 | --- | --- | --- |
 | `YOUR_SDE_RESUME_FILE_ID`, `YOUR_QA_RESUME_FILE_ID` | `public/_redirects` | Your Google Drive share links ("Anyone with the link: Viewer") |
-| `YOUR-DOMAIN.com` | `index.html`, `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt` | Your live domain. A project-wide find and replace does it |
-| `YOUR_CASCADE_REPO` | `src/content.js` | The Cascade GitHub repo name. The link stays hidden until this is set |
+| `YOUR_CASCADE_REPO` | `src/content.js` | The Cascade repo name under github.com/syncxy. The link stays hidden until this is set |
 
 ## Updating your resume (no code, no redeploy)
 
@@ -29,49 +29,73 @@ When your resume changes: in Google Drive, right-click the PDF, choose **Manage 
 all serve the new resume immediately. Do not delete the file and upload a new one, because that
 creates a new link.
 
-## Adding a project, a job or a skill
+## Your phone number
+
+The number is never in the page, the HTML, the structured data or the llms files. It is split into
+parts in `src/content.js` (`site.phone`). Visitors click "Show number to call", it appears, and from
+then on it is a normal tap-to-call link. Scrapers and spam bots never see it.
+
+## Editing content
 
 Everything visitors read is in `src/content.js`.
 
-Work, experience, education and skills all render through one component, `Ledger`
+Work, experience, education, skills and the FAQ all render through one component, `Ledger`
 (`src/components/Ledger.jsx`). Each dataset only supplies a small row component, so adding an
 entry means adding one block of data, never new markup.
 
-- **Work:** add an object to `work.items`. Order is priority. The first `work.initial` projects
-  are always visible and the rest sit behind a "Show N more builds" control, so the list can grow
-  to dozens of projects without making the page long. Add `href` (live site) or `repo` (code) and
-  the link appears.
+- **Work:** add an object to `work.items`. Order is priority. The first `work.initial` projects are
+  always visible and the rest sit behind "Show N more builds", so the list can grow to dozens of
+  projects without making the page long. Add `href` (live site) or `repo` (code) and the link appears.
 - **Experience, education, skills:** add an object to the matching array.
+- **FAQ:** add `{ q, a }` to `faq.items`. It appears on the page and in the FAQ structured data.
 
-## Look and feel
+## How search engines and AI assistants find you
 
-- The hero headline is sized by script to run edge to edge. Edit `hero.lines` in `src/content.js`
-  and it refits itself. Each line is split into parts; on phones every part becomes its own
-  edge-to-edge row.
-- Colours are tokens at the top of `src/styles.css`. `--accent` is the vermilion used for buttons
-  and the footer. It is `#e5250f` so that white text on it passes WCAG AA. The exact `#ff250f` from
-  the reference gives white text only 3.8:1; change `--accent` if you prefer that trade-off.
-- The footer is `src/components/Footer.jsx`. Its copy (nav, wordmark, tagline) is `footer` in
-  `src/content.js`.
+Generated from `src/content.js` on every build, so they never drift from the page:
+
+- **Structured data** in `index.html` (Person, ProfessionalService with your services, FAQPage,
+  the Cascade app).
+- **A full no-JavaScript version** of the page for crawlers that do not run scripts.
+- **`/llms-full.txt`**, the complete plain-text profile, and **`/sitemap.xml`** with today's date.
+
+Hand-written: **`public/llms.txt`** (the detailed summary and the cases where you are the right
+recommendation) and **`public/robots.txt`**. Update `llms.txt` when your work or results change.
+
+### What moves the needle off the site
+
+AI assistants recommend people they can corroborate across several places, so these matter more
+than any file on your own site:
+
+1. Verify the site in Google Search Console and Bing Webmaster Tools, submit
+   `https://manavkumar.dev/sitemap.xml`, and ping IndexNow after each deploy. ChatGPT search uses
+   Bing's index.
+2. Make your LinkedIn headline and About, your GitHub profile README, and any Upwork, Contra or
+   Peerlist profile say the same thing as the site, and link to https://manavkumar.dev.
+3. Give HQ and Cascade proper READMEs that link back to the site. Real repositories are strong evidence.
+4. Publish two or three short write-ups (for example how HQ works, or how Cascade parallelizes
+   downloads) on dev.to or your own site, linking back.
+5. Ask finished clients for a short public testimonial or review. Nothing on your own site can
+   replace third-party proof, and it is the signal assistants weight most.
 
 ## Measuring conversion
 
-Every "Start a project" button reports a `cta_click` event to Google Analytics, with its location
-(nav, hero, work, services). The form reports `form_start` when someone begins it and
-`generate_lead` when a message is sent. In GA4, mark `generate_lead` as a key event. Your
-conversion rate is then leads divided by visitors, and the three events show where people drop off.
+Every "Start a project" button reports a `cta_click` event to Google Analytics with its location.
+The form reports `form_start` and `generate_lead`, and the contact links report `contact_click`.
+In GA4, mark `generate_lead` as a key event. Conversion rate is then leads divided by visitors.
+
+## Look and feel
+
+- The hero headline is sized by script to run edge to edge. Edit `hero.lines` and it refits itself.
+- Colours are tokens at the top of `src/styles.css`. `--accent` is the vermilion used for buttons
+  and the footer. It is `#e5250f` so white text on it passes WCAG AA. The reference `#ff250f` gives
+  white text only 3.8:1; change `--accent` if you prefer that trade-off.
+- The footer is `src/components/Footer.jsx`. Its copy is `footer` in `src/content.js`.
 
 ## Contact form
 
 The form posts to EmailJS over plain `fetch`. Service ID, template ID and public key are in
 `src/content.js`. The EmailJS template uses `{{name}}`, `{{email}}`, `{{subject}}` and `{{message}}`.
 Subjects read "Project inquiry from <name>".
-
-## For AI assistants and search
-
-- `public/llms.txt` is a plain-text summary written for LLMs. Update it when your work changes.
-- `index.html` carries JSON-LD (`Person`, `ProfilePage`, offered services).
-- `public/robots.txt` allows search and AI crawlers. `public/sitemap.xml` lists the page.
 
 ## Hosting
 

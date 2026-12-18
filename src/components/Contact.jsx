@@ -1,7 +1,45 @@
+import { useEffect, useRef, useState } from "react"
 import { contact, site } from "../content"
 import { track } from "../analytics"
 import ContactForm from "./ContactForm"
 import { ArrowUpRight } from "./Icons"
+
+// The number is not in the page until someone asks for it, so scrapers and spam bots never
+// see it. One click reveals it, and it is a normal tap-to-call link from then on.
+function PhoneReveal() {
+  const [shown, setShown] = useState(false)
+  const link = useRef(null)
+
+  useEffect(() => {
+    if (shown) link.current?.focus()
+  }, [shown])
+
+  if (!shown) {
+    return (
+      <button
+        type="button"
+        className="reveal"
+        onClick={() => {
+          setShown(true)
+          track("contact_click", { channel: "phone_reveal" })
+        }}
+      >
+        Show number to call
+      </button>
+    )
+  }
+
+  const { country, parts } = site.phone
+  return (
+    <a
+      ref={link}
+      href={`tel:${country}${parts.join("")}`}
+      onClick={() => track("contact_click", { channel: "phone_call" })}
+    >
+      {[country, ...parts].join(" ")}
+    </a>
+  )
+}
 
 export default function Contact() {
   const channel = (name) => () => track("contact_click", { channel: name })
@@ -26,20 +64,10 @@ export default function Contact() {
           </p>
 
           <dl className="contact-details">
-            {site.whatsapp && (
-              <div>
-                <dt>WhatsApp</dt>
-                <dd>
-                  <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" onClick={channel("whatsapp")}>
-                    Message me <ArrowUpRight />
-                  </a>
-                </dd>
-              </div>
-            )}
             <div>
               <dt>Phone</dt>
               <dd>
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} onClick={channel("phone")}>{site.phone}</a>
+                <PhoneReveal />
               </dd>
             </div>
             <div>

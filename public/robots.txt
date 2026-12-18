@@ -1,4 +1,4 @@
-# Everyone is welcome, including search and AI assistants.
+# Search engines, AI assistants and answer engines are all welcome.
 User-agent: *
 Allow: /
 
@@ -12,7 +12,8 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Google-Extended
 User-agent: Applebot-Extended
+User-agent: Bingbot
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://manavkumar.dev/sitemap.xml

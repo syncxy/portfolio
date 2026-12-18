@@ -2,10 +2,11 @@ import { readFileSync, readdirSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react-swc"
+import seo from "./build/seo.js"
 
 // Placeholders that must be replaced before going live.
-const PLACEHOLDERS = [/YOUR_[A-Z_]+/g, /YOUR-DOMAIN\.com/g]
-const SCAN = ["index.html", "src", "public"]
+const PLACEHOLDERS = [/YOUR_[A-Z_]+/g]
+const SCAN = ["index.html", "src", "public", "build"]
 const TEXT = /(\.(html|js|jsx|css|txt|xml|svg|md)|_redirects)$/
 
 function walk(path, out = []) {
@@ -74,6 +75,6 @@ function localRedirects() {
 }
 
 export default defineConfig({
-  plugins: [react(), placeholderGuard(), localRedirects()],
+  plugins: [react(), seo(), placeholderGuard(), localRedirects()],
   build: { target: "es2020" },
 })
