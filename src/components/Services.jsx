@@ -16,11 +16,32 @@ export default function Services() {
             {freelance.offers.map((offer) => (
               <div key={offer.title} className="offer">
                 <dt>{offer.title}</dt>
-                <dd>{offer.text}</dd>
+                <dd>
+                  {offer.text}
+                  {offer.href && (
+                    <>
+                      {" "}
+                      <a href={offer.href}>
+                        Learn more<span className="sr-only"> about {offer.title}</span>
+                      </a>
+                    </>
+                  )}
+                </dd>
               </div>
             ))}
           </dl>
         </div>
+
+        <p className="more-links">
+          Looking for something specific?{" "}
+          {freelance.more.map((link, i) => (
+            <span key={link.href}>
+              {i > 0 && ", "}
+              <a href={link.href}>{link.label}</a>
+            </span>
+          ))}
+          .
+        </p>
 
         <h3 className="subhead">How a project runs</h3>
         <ol className="steps">

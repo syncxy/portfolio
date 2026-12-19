@@ -15,10 +15,10 @@ export default function Background() {
               Software engineering <ArrowUpRight />
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <a href={site.resume.qa} target="_blank" rel="noopener noreferrer">
+            {/* <a href={site.resume.qa} target="_blank" rel="noopener noreferrer">
               QA automation <ArrowUpRight />
               <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            </a> */}
           </p>
         </div>
 

@@ -49,6 +49,17 @@ entry means adding one block of data, never new markup.
 - **Experience, education, skills:** add an object to the matching array.
 - **FAQ:** add `{ q, a }` to `faq.items`. It appears on the page and in the FAQ structured data.
 
+## Pages that rank for specific searches
+
+Besides the home page there are 10 static pages (a hub, 6 service pages, 2 guides and a guides index)
+generated at build time from `build/pages.js`. Add a block there and rebuild: the page, its
+structured data and its sitemap entry appear automatically. They share the site's stylesheet, need
+no JavaScript, and are linked from the Services section. Preview them with
+`npm run build && npm run preview` (dev mode does not serve them).
+
+After each deploy run `npm run indexnow` to tell Bing and other IndexNow engines about the URLs.
+The full plan for getting found, including what to do off the site, is in `SEO.md`.
+
 ## How search engines and AI assistants find you
 
 Generated from `src/content.js` on every build, so they never drift from the page:

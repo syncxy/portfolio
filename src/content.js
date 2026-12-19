@@ -191,7 +191,7 @@ export const education = [
   {
     period: "2020 to 2024",
     role: "B.Tech, Artificial Intelligence and Data Science",
-    // org: "Poornima Institute of Engineering & Technology",
+    org: "Poornima Institute of Engineering & Technology",
     points: ["GPA: 8.1 / 10."],
   },
 ]
@@ -253,10 +253,12 @@ export const freelance = {
   offers: [
     {
       title: "AI integration",
+      href: "/hire/ai-integration-developer/",
       text: "OpenAI, Claude and Gemini APIs inside your product: RAG chatbots that answer from your own knowledge base, conversational UIs, and prompt-engineered workflows that cut repetitive manual work.",
     },
     {
       title: "Websites and web apps",
+      href: "/hire/react-nextjs-developer/",
       text: "Cloud-native React or Next.js front ends with a Node.js back end, built end to end and deployed on AWS.",
     },
     {
@@ -265,16 +267,25 @@ export const freelance = {
     },
     {
       title: "APIs and back-end systems",
+      href: "/hire/nodejs-mern-developer/",
       text: "REST APIs, microservices, serverless on AWS Lambda, MongoDB or MySQL, and control servers like HQ.",
     },
     {
       title: "Cloud and deployment",
+      href: "/hire/aws-serverless-developer/",
       text: "AWS (EC2, S3, Lambda), Docker and CI/CD with GitHub Actions or Jenkins, so releases are fast and repeatable.",
     },
     {
       title: "Performance and testing",
       text: "Slow API or shaky release? I find the cause, fix it and measure the result. Every build ships with tests, using Postman, Selenium, JUnit and Cucumber.",
     },
+  ],
+  // Pages that go deeper on one search each. Linked from the Services section.
+  more: [
+    { label: "Hire an AI integration developer", href: "/hire/ai-integration-developer/" },
+    { label: "RAG chatbot developer", href: "/hire/rag-chatbot-developer/" },
+    { label: "Freelance developer in Bangalore", href: "/hire/freelance-developer-bangalore/" },
+    { label: "How to hire a freelance developer", href: "/guides/how-to-hire-a-freelance-developer/" },
   ],
   steps: [
     {

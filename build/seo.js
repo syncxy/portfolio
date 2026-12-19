@@ -6,6 +6,10 @@
 //   - sitemap.xml with today's date
 // The phone number is deliberately never included.
 import { achievements, education, experience, faq, freelance, hero, site, skills, work } from "../src/content.js"
+import { hubs, pages } from "./pages.js"
+import { renderPage } from "./render-pages.js"
+
+const allPages = [...hubs, ...pages]
 
 const esc = (text) =>
   String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
@@ -88,6 +92,7 @@ function graph() {
             "@type": "Service",
             name: offer.title,
             description: offer.text,
+            ...(offer.href ? { url: abs(offer.href) } : {}),
             provider: { "@id": serviceId },
           },
         })),
@@ -166,6 +171,8 @@ ${list(achievements.map((a) => `<strong>${esc(a.kind)}:</strong> ${esc(a.text)}`
 <h3>Skills</h3>
 ${list(skills.map((g) => `<strong>${esc(g.group)}:</strong> ${esc(g.items.join(", "))}`))}
 
+<h2>Pages</h2>
+${list(pages.map((p) => `<a href="${esc(p.path)}">${esc(p.short)}</a>: ${esc(p.blurb)}`))}
 <h2>Questions</h2>
 ${faq.items.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
 
@@ -252,6 +259,10 @@ function llmsFull() {
   line()
   for (const group of skills) line(`- ${group.group}: ${group.items.join(", ")}`)
   line()
+  line("## Pages on this site")
+  line()
+  for (const p of pages) line(`- [${p.short}](${abs(p.path)}): ${p.description}`)
+  line()
   line("## Frequently asked questions")
   line()
   for (const item of faq.items) {
@@ -273,6 +284,9 @@ function sitemap() {
     <loc>${site.url}/</loc>
     <lastmod>${today}</lastmod>
   </url>
+${allPages
+  .map((p) => `  <url>\n    <loc>${abs(p.path)}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`)
+  .join("\n")}
 </urlset>
 `
 }
@@ -283,9 +297,21 @@ export default function seo() {
     transformIndexHtml(html) {
       return html.replace("<!--JSONLD-->", jsonLdTag()).replace("<!--STATIC-->", staticHtml())
     },
-    generateBundle() {
+    generateBundle(_, bundle) {
       this.emitFile({ type: "asset", fileName: "llms-full.txt", source: llmsFull() })
       this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemap() })
+
+      // Static pages share the home page's stylesheet, so they need its hashed file name.
+      const css = Object.keys(bundle).find((name) => name.endsWith(".css"))
+      if (!css) return
+      const year = new Date().getFullYear()
+      for (const page of allPages) {
+        this.emitFile({
+          type: "asset",
+          fileName: `${page.path.slice(1)}index.html`,
+          source: renderPage(page, { cssHref: `/${css}`, year }),
+        })
+      }
     },
   }
 }

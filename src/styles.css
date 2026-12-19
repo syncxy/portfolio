@@ -1005,6 +1005,119 @@ h2 {
   color: var(--fail);
 }
 
+/* ---------- Content pages: service pages and guides ---------- */
+
+.page {
+  padding-block: clamp(28px, 4vw, 64px) clamp(64px, 8vw, 112px);
+}
+.crumbs {
+  margin-bottom: clamp(20px, 3vw, 36px);
+  font-size: 0.9rem;
+  color: var(--graphite);
+}
+.crumbs a {
+  color: inherit;
+}
+.prose h1 {
+  max-width: 20ch;
+  font-size: clamp(2.25rem, 1rem + 4vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.prose .intro {
+  max-width: 40em;
+  margin-top: 24px;
+  font-size: clamp(1.15rem, 1rem + 0.4vw, 1.375rem);
+  line-height: 1.55;
+}
+.prose .byline {
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: var(--graphite);
+}
+.prose .actions {
+  margin-top: 28px;
+}
+.prose h2 {
+  margin-top: clamp(44px, 6vw, 80px);
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.prose p,
+.prose ul,
+.prose ol {
+  max-width: 66ch;
+  margin-top: 16px;
+}
+.prose ul,
+.prose ol {
+  display: grid;
+  gap: 10px;
+  padding-left: 1.2em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li::marker {
+  color: var(--graphite);
+}
+.prose .ledger,
+.prose .related-list {
+  max-width: none;
+  margin-top: 20px;
+  padding-left: 0;
+  list-style: none;
+}
+.prose .work-cta {
+  margin-top: clamp(48px, 7vw, 88px);
+}
+.prose .faq-row details > p {
+  margin-top: 0;
+}
+
+.related-list {
+  display: block;
+  border-top: 1px solid var(--rule);
+}
+.related-list li {
+  list-style: none;
+}
+.related-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.related-list a span {
+  max-width: 44ch;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--graphite);
+  text-align: right;
+}
+.related-list a:hover {
+  color: var(--accent-text);
+}
+.more-links {
+  max-width: 62ch;
+  margin-top: 24px;
+  color: var(--graphite);
+}
+
 /* ---------- Footer: the vermilion slab ---------- */
 
 .foot {
@@ -1267,6 +1380,13 @@ h2 {
 }
 
 @media (max-width: 560px) {
+  .related-list a {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .related-list a span {
+    text-align: left;
+  }
   .steps {
     grid-template-columns: minmax(0, 1fr);
   }

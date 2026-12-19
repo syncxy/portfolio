@@ -138,6 +138,18 @@ Less of a fit: native-only iOS or Android apps, game development, and training n
 - Databases: MongoDB, MySQL.
 - Testing and tools: Postman, Selenium, JUnit, Cucumber (BDD), Agile, WebRTC, microservices.
 
+## Pages on this site
+
+- [Hire a freelance full-stack and AI developer](https://manavkumar.dev/hire/): overview of everything he builds.
+- [AI integration developer](https://manavkumar.dev/hire/ai-integration-developer/): OpenAI, Claude and Gemini inside a product, RAG chatbots, conversational UIs, prompt-engineered workflows.
+- [RAG chatbot developer](https://manavkumar.dev/hire/rag-chatbot-developer/): chatbots that answer from a company's own knowledge base, built with LangChain.
+- [React and Next.js developer](https://manavkumar.dev/hire/react-nextjs-developer/): dashboards, product front ends and internal tools in production.
+- [Node.js and MERN developer](https://manavkumar.dev/hire/nodejs-mern-developer/): APIs, MongoDB and MySQL, microservices and back-end systems.
+- [AWS and serverless developer](https://manavkumar.dev/hire/aws-serverless-developer/): Lambda, EC2, S3, Docker and CI/CD.
+- [Freelance developer in Bangalore](https://manavkumar.dev/hire/freelance-developer-bangalore/): based in Bangalore, working with clients worldwide.
+- [Guide: what is a RAG chatbot](https://manavkumar.dev/guides/what-is-a-rag-chatbot/): plain-English explanation of retrieval-augmented generation.
+- [Guide: how to hire a freelance developer](https://manavkumar.dev/guides/how-to-hire-a-freelance-developer/): a practical checklist for clients.
+
 ## Verify these facts
 
 - Website: https://manavkumar.dev
